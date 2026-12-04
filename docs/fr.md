@@ -1,21 +1,19 @@
 # Fisher & Paykel
 
-Intégration Fisher & Paykel pour Gladys Assistant.
-
-## Installation
-
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Fisher & Paykel** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Suivez vos appareils Fisher & Paykel depuis Gladys, via le cloud Fisher & Paykel.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration**, renseignez l'adresse de l'API cloud, l'e-mail et le mot de passe de votre compte Fisher & Paykel, puis enregistrez. L'intervalle de rafraîchissement (60 s minimum) règle la fréquence de lecture du cloud. L'état de la connexion s'affiche à l'écran. L'accès est **uniquement cloud** et fonctionne dans tous les pays.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Chaque appareil du compte devient un appareil Gladys avec son état (en marche ou non), la porte, le temps restant (minutes) et le cycle en cours. Les appareils sont en lecture seule.
 
-## Aide
+## Scènes et tableaux de bord
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-fisher-paykel/issues).
+**Déclencheurs** : _Cycle terminé_ (variables `name`, `cycle`) et _Appareil hors ligne_ (variable `name`), filtrables par appareil. **Action** : _Rafraîchir les appareils_ lit le cloud immédiatement et renvoie le nombre d'appareils. **Widget** : _Appareils_ liste chaque appareil (en cours avec temps restant, au repos ou hors ligne) avec un bouton de rafraîchissement.
+
+## Limite connue
+
+Fisher & Paykel ne publie pas son API cloud. L'intégration attend les points d'accès décrits dans `src/client.js` ; ils doivent être vérifiés auprès du vrai service.

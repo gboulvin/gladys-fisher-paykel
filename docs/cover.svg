@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b2a4a"/>
+  <rect y="400" width="800" height="134" fill="#081f38"/>
+  <g transform="translate(400 190)">
+    <rect x="-95" y="-95" width="190" height="190" rx="22" fill="#e8eef5"/>
+    <rect x="-80" y="-80" width="160" height="22" rx="6" fill="#c3d0de"/>
+    <circle cx="-55" cy="-69" r="5" fill="#0b2a4a"/>
+    <circle cx="-38" cy="-69" r="5" fill="#0b2a4a"/>
+    <circle cy="15" r="58" fill="#0b2a4a"/>
+    <circle cy="15" r="46" fill="#2f80c9"/>
+    <path d="M-46 15 q23 -22 46 0 t46 0 v31 a46 46 0 0 1 -92 0z" fill="#6cb4ee"/>
+  </g>
+  <text x="400" y="360" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle">Fisher &amp; Paykel</text>
+  <text x="400" y="450" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#9fc6ea" text-anchor="middle">Gladys Assistant · Cloud</text>
+</svg>

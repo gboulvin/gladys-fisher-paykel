@@ -1,6 +1,6 @@
 # Fisher & Paykel
 
-Électroménager Fisher & Paykel
+Monitor your Fisher & Paykel appliances through the cloud.
 
 _Intégration Fisher & Paykel pour Gladys Assistant._
 

@@ -3,79 +3,100 @@
   "type": "device",
   "name": "Fisher & Paykel",
   "description": {
-    "en": "Électroménager Fisher & Paykel",
-    "fr": "Intégration Fisher & Paykel pour Gladys Assistant.",
-    "de": "Fisher & Paykel-Integration für Gladys Assistant.",
-    "es": "Integración de Fisher & Paykel para Gladys Assistant."
+    "en": "Monitor your Fisher & Paykel appliances (cycle, time left, door) from the cloud",
+    "fr": "Suivez vos appareils Fisher & Paykel (cycle, temps restant, porte) via le cloud",
+    "de": "Fisher & Paykel-Geräte überwachen (Programm, Restzeit, Tür) über die Cloud",
+    "es": "Supervise tus electrodomésticos Fisher & Paykel (ciclo, tiempo, puerta) en la nube"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-fisher-paykel:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-fisher-paykel/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of your Fisher & Paykel app. Appliances are read from the cloud and are read-only.",
+        "fr": "Connectez-vous avec le compte de votre application Fisher & Paykel. Les appareils sont lus depuis le cloud, en lecture seule.",
+        "de": "Melden Sie sich mit dem Konto Ihrer Fisher & Paykel-App an. Die Geräte werden aus der Cloud gelesen (nur lesend).",
+        "es": "Inicie sesión con la cuenta de su aplicación Fisher & Paykel. Los aparatos se leen desde la nube (solo lectura)."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_url",
+      "type": "string",
+      "label": {
+        "en": "Cloud API address",
+        "fr": "Adresse de l'API cloud",
+        "de": "Cloud-API-Adresse",
+        "es": "Dirección de la API en la nube"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "HTTPS address of the Fisher & Paykel cloud API.",
+        "fr": "Adresse HTTPS de l'API cloud Fisher & Paykel.",
+        "de": "HTTPS-Adresse der Fisher & Paykel-Cloud-API.",
+        "es": "Dirección HTTPS de la API en la nube de Fisher & Paykel."
+      },
+      "placeholder": {
+        "en": "e.g. https://api.example.com",
+        "fr": "ex. https://api.example.com",
+        "de": "z. B. https://api.example.com",
+        "es": "p. ej. https://api.example.com"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": ""
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@example.com",
+        "de": "z. B. ich@example.com",
+        "es": "p. ej. yo@example.com"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -83,97 +104,145 @@
       "max": 3600
     }
   ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "cycle_finished",
+      "label": {
+        "en": "Cycle finished",
+        "fr": "Cycle terminé",
+        "de": "Programm beendet",
+        "es": "Ciclo terminado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An appliance finished its cycle.",
+        "fr": "Un appareil a terminé son cycle.",
+        "de": "Ein Gerät hat sein Programm beendet.",
+        "es": "Un aparato ha terminado su ciclo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Appliance",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Aparato"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Appliance name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del aparato"
+          }
+        },
+        {
+          "key": "cycle",
+          "type": "string",
+          "label": {
+            "en": "Cycle",
+            "fr": "Cycle",
+            "de": "Programm",
+            "es": "Ciclo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "appliance_offline",
+      "label": {
+        "en": "Appliance offline",
+        "fr": "Appareil hors ligne",
+        "de": "Gerät offline",
+        "es": "Aparato sin conexión"
+      },
+      "description": {
+        "en": "An appliance lost its connection to the cloud.",
+        "fr": "Un appareil a perdu sa connexion au cloud.",
+        "de": "Ein Gerät hat die Verbindung zur Cloud verloren.",
+        "es": "Un aparato ha perdido la conexión con la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Appliance",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Aparato"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Appliance name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del aparato"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_appliances",
+      "label": {
+        "en": "Refresh the appliances",
+        "fr": "Rafraîchir les appareils",
+        "de": "Geräte aktualisieren",
+        "es": "Actualizar los aparatos"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the cloud now and update the appliance states.",
+        "fr": "Lit le cloud maintenant et met à jour l'état des appareils.",
+        "de": "Liest die Cloud jetzt und aktualisiert die Gerätezustände.",
+        "es": "Lee la nube ahora y actualiza el estado de los aparatos."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "appliances",
+          "type": "number",
+          "label": {
+            "en": "Appliances found",
+            "fr": "Appareils trouvés",
+            "de": "Gefundene Geräte",
+            "es": "Aparatos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "appliances_status",
+      "label": {
+        "en": "Appliances",
+        "fr": "Appareils",
+        "de": "Geräte",
+        "es": "Aparatos"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Status of each appliance: running with time left, idle or offline.",
+        "fr": "État de chaque appareil : en cours avec temps restant, au repos ou hors ligne.",
+        "de": "Status jedes Geräts: läuft mit Restzeit, bereit oder offline.",
+        "es": "Estado de cada aparato: en marcha con tiempo restante, en reposo o sin conexión."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 30
     }
   ]
 }
