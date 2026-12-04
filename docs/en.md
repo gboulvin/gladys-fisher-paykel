@@ -1,21 +1,19 @@
 # Fisher & Paykel
 
-Électroménager Fisher & Paykel
-
-## Installation
-
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Fisher & Paykel** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+Monitor your Fisher & Paykel appliances from Gladys, through the Fisher & Paykel cloud.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in the cloud API address, the email and the password of your Fisher & Paykel account, then save. The refresh interval (60 s minimum) sets how often the cloud is read. The connection status is shown on the screen. Access is **cloud only** and works in every country.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each appliance of the account becomes a Gladys device with its state (running or not), door, remaining time (minutes) and current cycle. Appliances are read-only.
 
-## Help
+## Scenes and dashboards
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-fisher-paykel/issues).
+**Triggers**: _Cycle finished_ (variables `name`, `cycle`) and _Appliance offline_ (variable `name`), each filterable by appliance. **Action**: _Refresh the appliances_ reads the cloud now and returns the number of appliances. **Widget**: _Appliances_ lists each appliance as running (with time left), idle or offline, with a refresh button.
+
+## Known limitation
+
+Fisher & Paykel does not publish its cloud API. The integration expects the endpoints described in `src/client.js`; they must be checked against the real service.

@@ -1,21 +1,19 @@
 # Fisher & Paykel
 
-Integración de Fisher & Paykel para Gladys Assistant.
-
-## Instalación
-
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Fisher & Paykel** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+Supervise sus electrodomésticos Fisher & Paykel desde Gladys, a través de la nube de Fisher & Paykel.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Abra la pestaña **Configuración**, introduzca la dirección de la API en la nube, el correo y la contraseña de su cuenta Fisher & Paykel y guarde. El intervalo de actualización (mínimo 60 s) define la frecuencia de lectura de la nube. El estado de la conexión se muestra en pantalla. El acceso es **solo en la nube** y funciona en todos los países.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+Cada aparato de la cuenta se convierte en un dispositivo de Gladys con su estado (en marcha o no), la puerta, el tiempo restante (minutos) y el ciclo actual. Los aparatos son de solo lectura.
 
-## Ayuda
+## Escenas y paneles
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-fisher-paykel/issues).
+**Disparadores**: _Ciclo terminado_ (variables `name`, `cycle`) y _Aparato sin conexión_ (variable `name`), filtrables por aparato. **Acción**: _Actualizar los aparatos_ lee la nube ahora y devuelve el número de aparatos. **Widget**: _Aparatos_ lista cada aparato (en marcha con tiempo restante, en reposo o sin conexión) con un botón de actualización.
+
+## Limitación conocida
+
+Fisher & Paykel no publica su API en la nube. La integración espera los endpoints descritos en `src/client.js`; deben verificarse con el servicio real.
