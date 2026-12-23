@@ -10,6 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- An error of Gladys right after the connection (restart, too many requests) no longer stops the integration.
+- A Fisher & Paykel server that never answers no longer blocks the integration for up to five minutes: every request now gives up after 15 seconds.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added

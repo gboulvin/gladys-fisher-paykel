@@ -7,6 +7,7 @@ import { FisherPaykelClient, CloudError } from '../src/client.js';
 import { createSession } from '../src/sync.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS, APPLIANCES_WIDGET } from '../src/widgets.js';
+import { registerHandlers } from '../src/app.js';
 import { CYCLE_FINISHED_TRIGGER, APPLIANCE_OFFLINE_TRIGGER } from '../src/appliances.js';
 
 const config = normalizeConfig({
@@ -32,7 +33,12 @@ const washer = (over = {}) => ({
 function fakeCloud() {
   const cloud = { appliances: [washer()], calls: [], loginStatus: 200, listStatuses: [] };
   cloud.fetch = async (url, init = {}) => {
-    cloud.calls.push({ url, method: init.method ?? 'GET', headers: init.headers });
+    cloud.calls.push({
+      url,
+      method: init.method ?? 'GET',
+      headers: init.headers,
+      signal: init.signal,
+    });
     if (url.endsWith('/auth/login')) {
       return {
         ok: cloud.loginStatus === 200,
@@ -160,4 +166,43 @@ test('the widget content is valid, empty or filled, and its button refreshes', a
     'danger',
   );
   await assert.rejects(widget.action(gladys, { actionKey: 'nope', session, config }), /Unknown/);
+});
+
+test('every cloud request carries a deadline', async () => {
+  const cloud = fakeCloud();
+  const client = new FisherPaykelClient(config, cloud.fetch);
+  await client.listAppliances();
+  assert.equal(cloud.calls.length, 2); // login, list
+  for (const call of cloud.calls) {
+    assert.ok(call.signal instanceof AbortSignal);
+  }
+});
+
+test('a Gladys error right after the connection does not escape the listener', async () => {
+  const cloud = fakeCloud();
+  const gladys = createFakeGladys({ config });
+  registerHandlers(gladys, { fetchImpl: cloud.fetch });
+  const read = gladys.getConfig.bind(gladys);
+  let reads = 0;
+  gladys.getConfig = async () => {
+    reads += 1;
+    if (reads > 1) throw new Error('GET /config failed (503)');
+    return read();
+  };
+  await gladys.connect();
+  assert.equal(reads, 2);
+  // The configuration the SDK read on connection was used: the appliances were published.
+  assert.equal(gladys.fake.discoveredDevices.length, 1);
+});
+
+test('a refused connection status does not escape the connected listener', async () => {
+  const gladys = createFakeGladys();
+  registerHandlers(gladys, { fetchImpl: fakeCloud().fetch });
+  let calls = 0;
+  gladys.setConnectionStatus = async () => {
+    calls += 1;
+    throw new Error('POST /status failed (503)');
+  };
+  await gladys.connect();
+  assert.equal(calls, 1); // not configured: reported, refused, logged
 });

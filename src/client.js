@@ -12,6 +12,10 @@
 // The token lives in memory only; the password is never logged.
 // -----------------------------------------------------------------------------
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request gives
+// up after this delay.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 export class CloudError extends Error {}
 
 export class FisherPaykelClient {
@@ -28,6 +32,7 @@ export class FisherPaykelClient {
   async login() {
     const response = await this.fetch(`${this.config.api_url}/auth/login`, {
       method: 'POST',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: this.config.email, password: this.config.password }),
     });
@@ -46,6 +51,7 @@ export class FisherPaykelClient {
       await this.login();
     }
     const response = await this.fetch(`${this.config.api_url}${path}`, {
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: { Authorization: `Bearer ${this.token}` },
     });
     if (response.status === 401 && retry) {
